@@ -64,16 +64,19 @@ export function ResultCard({
           <StatusBadge isValid={result.isValid} className="shrink-0" />
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl bg-muted/60 p-4 text-sm md:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl bg-muted/60 p-4 text-sm md:grid-cols-3">
           {decodedFields.map((field) => {
             const display = field.format(result)
+            const isCode = field.key === 'industry' || field.key === 'registration'
             return (
-              <div key={field.key} className={cn('flex min-w-0 flex-col gap-1', field.key === 'type' && 'col-span-2 md:col-span-1')}>
+              <div key={field.key} className="flex min-w-0 flex-col gap-1">
                 <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{field.label}</dt>
                 <dd
                   className={cn(
                     'leading-snug',
-                    display.placeholder ? 'italic text-muted-foreground/80' : 'font-medium text-foreground',
+                    display.placeholder
+                      ? 'italic text-muted-foreground/80'
+                      : cn('font-medium text-foreground', isCode && 'font-mono tabular-nums'),
                   )}
                 >
                   {display.text}

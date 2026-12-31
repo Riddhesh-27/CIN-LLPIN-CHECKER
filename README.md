@@ -21,8 +21,8 @@ CINsight solves this by allowing users to paste up to 1,000 identifiers at once,
 - **Bulk validation:** Check up to **1,000 lines** per submission (up to 60 characters per line).
 - **Automatic identifier detection:** Classifies each line as `CIN`, `LLPIN`, or `UNKNOWN`, including detecting malformed entries, label prefixes (e.g., `CIN: ...`, `LLPIN: ...`), and multiple identifiers on the same line.
 - **Field-by-field decoding:**
-  - **Valid CIN:** Entity (`Company`), listing status (`Listed` / `Unlisted`), state / ROC jurisdiction, year of incorporation, and company type.
-  - **Valid LLPIN:** Entity (`Limited Liability Partnership`), with placeholder labels (`Not applicable` / `Not in LLPIN`) for fields that LLPINs do not encode.
+  - **Valid CIN:** Entity (`Company`), listing status (`Listed` / `Unlisted`), 5-digit industry code, state / ROC jurisdiction, year of incorporation, company type, and 6-digit registration number (retaining leading zeros).
+  - **Valid LLPIN:** Entity (`Limited Liability Partnership`), with placeholder labels (`Not applicable` / `Not in LLPIN`) for fields that LLPINs do not encode (including industry code and registration number).
   - **Invalid entries:** No decoded details are fabricated or guessed when validation fails.
 - **Inline error highlighting & position labels:** Unambiguous segment errors are highlighted directly in the submitted identifier with `Position X` or `Positions X–Y` labels (accounting for leading spaces and invisible characters).
 - **Safe suggested corrections:** Offers suggestions (never applied automatically) for common mistakes such as `O`/`I` typed in digit positions, `0`/`1` typed in LLPIN letter positions, missing hyphens in LLPINs, and removable `CIN:` / `LLPIN:` prefixes.
@@ -186,9 +186,9 @@ npx tsc --noEmit
 ### Valid Inputs
 | Input | Kind | Decoded Summary |
 | :--- | :--- | :--- |
-| `L17110MH1973PLC019786` | CIN | Listed · Maharashtra · 1973 · Public limited company |
-| `U72200KA2008PTC045123` | CIN | Unlisted · Karnataka · 2008 · Private limited company |
-| `U74999DL2015OPC281234` | CIN | Unlisted · Delhi · 2015 · One Person Company |
+| `L17110MH1973PLC019786` | CIN | Listed · Industry `17110` · Maharashtra · 1973 · Public limited company · Reg. `019786` |
+| `U72200KA2008PTC045123` | CIN | Unlisted · Industry `72200` · Karnataka · 2008 · Private limited company · Reg. `045123` |
+| `U74999DL2015OPC281234` | CIN | Unlisted · Industry `74999` · Delhi · 2015 · One Person Company · Reg. `281234` |
 | `AAA-1234` | LLPIN | Limited Liability Partnership (no state/year/listing encoded) |
 | `  l17110mh1973plc019786  ` | CIN | Valid after cleanup note (outer spaces removed, converted to uppercase) |
 

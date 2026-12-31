@@ -84,9 +84,11 @@ function toIdentifierResult(result: CheckResult): IdentifierResult {
     isValid: result.valid,
     entityType: result.kind === 'CIN' ? 'company' : result.kind === 'LLPIN' ? 'llp' : null,
     listingStatus: result.kind === 'CIN' && result.details ? result.details.listingStatus : null,
+    industryCode: result.kind === 'CIN' && result.valid ? result.value.slice(1, 6) : null,
     state: result.kind === 'CIN' && result.details ? result.details.state : null,
     incorporationYear: result.kind === 'CIN' && result.details ? Number(result.details.incorporationYear) : null,
     companyType: result.details ? result.details.companyType : null,
+    registrationNumber: result.kind === 'CIN' && result.valid ? result.value.slice(15, 21) : null,
     errors: result.errors.map((issue) => ({
       message: issue.message,
       range: getRangeForIssue(result, issue),

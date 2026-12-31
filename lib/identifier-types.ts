@@ -18,9 +18,11 @@ export interface IdentifierResult {
   isValid: boolean
   entityType: EntityType | null
   listingStatus: string | null
+  industryCode: string | null
   state: string | null
   incorporationYear: number | null
   companyType: string | null
+  registrationNumber: string | null
   errors: ValidationIssue[]
   suggestions: string[]
   notes: string[]
